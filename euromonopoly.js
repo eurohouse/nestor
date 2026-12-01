@@ -123,7 +123,7 @@ const I18N = {
     ]
   },
   fr: {
-    title: 'EuroMonopoly',
+    title: 'EuroMonopole',
     roll: 'Lancer les dés', buy: 'Acheter', auction: 'Enchère', skip: 'Passer',
     sellProp: 'Vendre', payJail: 'Payer 50€', rollDoubles: 'Doubler',
     newGame: 'Nouvelle partie', bid: 'Enchérir', pass: 'Passer', auctionLabel: 'Votre enchère (€):',
@@ -181,7 +181,7 @@ const I18N = {
     ]
   },
   it: {
-    title: 'EuroMonopoly',
+    title: 'EuroMonopoli',
     roll: 'Tira i dadi', buy: 'Compra', auction: 'Asta', skip: 'Salta',
     sellProp: 'Vendi', payJail: 'Paga 50€', rollDoubles: 'Tira per doppio',
     newGame: 'Nuova partita', bid: 'Offerta', pass: 'Passa', auctionLabel: 'La tua offerta (€):',
@@ -1041,29 +1041,55 @@ function logMsg(text) {
 }
 
 /* ========== THEME & LANG ========== */
-document.getElementById('theme-btn').addEventListener('click', function() {
-  var cur = document.documentElement.getAttribute('data-theme');
-  if (cur === 'dark') {
-    document.documentElement.removeAttribute('data-theme');
-    this.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#FFD700" stroke="#FF8F00" stroke-width="2"/><g stroke="#FF8F00" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/><line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/></g></svg>';
-  } else {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    this.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#C0C0FF" stroke="#6868D0" stroke-width="2"/><circle cx="15" cy="9" r="1" fill="#6868D0"/><circle cx="17" cy="14" r="1.2" fill="#6868D0"/><circle cx="13.5" cy="13" r="0.8" fill="#6868D0"/></svg>';
-  }
+var SUN_ICON = '<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#FFD700" stroke="#FF8F00" stroke-width="2"/><g stroke="#FF8F00" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/><line x1="17.5" y1="4.5" x2="19.5" y2="6.5"/><line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/><line x1="17.5" y1="19.5" x2="19.5" y2="17.5"/></g></svg>';
+var MOON_ICON = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#C0C0FF" stroke="#6868D0" stroke-width="2"/><circle cx="15" cy="9" r="1" fill="#6868D0"/><circle cx="17" cy="14" r="1.2" fill="#6868D0"/><circle cx="13.5" cy="13" r="0.8" fill="#6868D0"/></svg>';
+var THEME_KEY = 'euromonopoly_theme';
+
+function applyThemeIcon() {
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  var btn = document.getElementById('theme-btn');
+  if (btn) btn.innerHTML = dark ? MOON_ICON : SUN_ICON;
+}
+
+/* Тема восстанавливается сразу при загрузке, до отрисовки */
+(function restoreTheme() {
+  try {
+    if (localStorage.getItem(THEME_KEY) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) {}
+})();
+applyThemeIcon();
+
+document.getElementById('theme-btn').addEventListener('click', function () {
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (dark) document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', 'dark');
+  applyThemeIcon();
+  try { localStorage.setItem(THEME_KEY, dark ? 'light' : 'dark'); } catch (e) {}
 });
 
-document.querySelectorAll('.flag-btn').forEach(function(btn) {
-  if (btn.dataset.lang === lang) btn.classList.add('active');
-  btn.addEventListener('click', function() {
+/* Заголовок и активный флаг под текущий язык */
+function applyLang() {
+  var ttl;
+  try { ttl = t('title'); } catch (e) { ttl = I18N[lang].title; }
+  var titleEl = document.getElementById('title');
+  if (titleEl) titleEl.textContent = ttl;
+  document.title = ttl;
+  document.querySelectorAll('.flag-btn').forEach(function (b) {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll('.flag-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
     lang = this.dataset.lang;
-    document.querySelectorAll('.flag-btn').forEach(function(b) { b.classList.remove('active'); });
-    this.classList.add('active');
     initGame();
+    applyLang();
   });
 });
 
 /* ========== START ========== */
 initGame();
+applyLang();
 
 
 /* ========== SAVE / LOAD: euromonopoly.json ========== */
@@ -1076,6 +1102,7 @@ var _saveEnabled = false;
 function buildSaveData() {
   var data = { version: 1, savedAt: new Date().toISOString() };
   try { data.lang = lang; } catch (e) {}
+  try { data.theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
   try {
     data.players = players.map(function (p) {
       var o = { name: p.name, money: p.money };
@@ -1180,6 +1207,12 @@ function loadSaveData(data) {
     if (data.lang && (typeof I18N === 'undefined' || I18N[data.lang])) {
       try { lang = data.lang; } catch (e) {}
     }
+    if (data.theme === 'dark' || data.theme === 'light') {
+      if (data.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem(THEME_KEY, data.theme); } catch (e) {}
+      if (typeof applyThemeIcon === 'function') applyThemeIcon();
+    }
   } catch (e) {}
   try {
     players = data.players.map(function (p, i) {
@@ -1206,6 +1239,7 @@ function loadSaveData(data) {
   try { if (typeof updateOwnershipDots === 'function') updateOwnershipDots(); } catch (e) {}
   try { if (typeof updateTokens === 'function') updateTokens(); } catch (e) {}
   try { if (typeof logMsg === 'function') logMsg('Game restored from ' + SAVE_FILE_NAME + '.'); } catch (e) {}
+  try { if (typeof applyLang === 'function') applyLang(); } catch (e) {}
   return true;
 }
 
