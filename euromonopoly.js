@@ -49,6 +49,7 @@ const I18N = {
       { msg: 'Community Chest: inheritance +\u20ac100', fn: function(p) { p.money += 100; } },
       { msg: 'Community Chest: fine \u20ac10', fn: function(p) { p.money -= 10; } }
     ],
+    logRestored: 'Game restored from {0}.',
     propNames: [
       'START','Madrid','Community Chest','Barcelona','Tax \u20ac200','Gare de Lyon',
       'Rome','Chance','Venice','Milan','JAIL','Berlin','Electric Co.','Hamburg',
@@ -112,6 +113,7 @@ const I18N = {
       { msg: '\u041a\u0430\u0437\u043d\u0430: \u043d\u0430\u0441\u043b\u0435\u0434\u0441\u0442\u0432\u043e +100\u20ac', fn: function(p) { p.money += 100; } },
       { msg: '\u041a\u0430\u0437\u043d\u0430: \u0448\u0442\u0440\u0430\u0444 10\u20ac', fn: function(p) { p.money -= 10; } }
     ],
+    logRestored: '\u0418\u0433\u0440\u0430 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0430 \u0438\u0437 \u0444\u0430\u0439\u043b\u0430 {0}.',
     propNames: [
       '\u0421\u0422\u0410\u0420\u0422','\u041c\u0430\u0434\u0440\u0438\u0434','\u041e\u0431\u0449. \u043a\u0430\u0437\u043d\u0430','\u0411\u0430\u0440\u0441\u0435\u043b\u043e\u043d\u0430','\u041d\u0430\u043b\u043e\u0433 200\u20ac','Gare de Lyon',
       '\u0420\u0438\u043c','\u0428\u0430\u043d\u0441','\u0412\u0435\u043d\u0435\u0446\u0438\u044f','\u041c\u0438\u043b\u0430\u043d','\u0422\u042e\u0420\u042c\u041c\u0410','\u0411\u0435\u0440\u043b\u0438\u043d','\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u0441\u0435\u0442\u044c','\u0413\u0430\u043c\u0431\u0443\u0440\u0433',
@@ -170,6 +172,7 @@ const I18N = {
       { msg: 'Caisse: héritage +100€', fn: function(p) { p.money += 100; } },
       { msg: 'Caisse: amende 10€', fn: function(p) { p.money -= 10; } }
     ],
+    logRestored: 'Partie restaur\u00e9e depuis {0}.',
     propNames: [
       'DÉPART','Madrid','Caisse commune','Barcelone','Taxe 200€','Gare de Lyon',
       'Rome','Chance','Venise','Milan','PRISON','Berlin','Compagnie d’électricité','Hambourg',
@@ -228,6 +231,7 @@ const I18N = {
       { msg: 'Imprevisti: eredità +100€', fn: function(p) { p.money += 100; } },
       { msg: 'Imprevisti: multa 10€', fn: function(p) { p.money -= 10; } }
     ],
+    logRestored: 'Partita ripristinata da {0}.',
     propNames: [
       'PARTENZA','Madrid','Imprevisti','Barcellona','Tassa 200€','Gare de Lyon',
       'Roma','Probabilità','Venezia','Milano','PRIGIONE','Berlino','Società elettrica','Amburgo',
@@ -286,6 +290,7 @@ const I18N = {
       { msg: 'Gemeinschaftskasse: Erbschaft +100€', fn: function(p) { p.money += 100; } },
       { msg: 'Gemeinschaftskasse: Strafe 10€', fn: function(p) { p.money -= 10; } }
     ],
+    logRestored: 'Spiel aus {0} wiederhergestellt.',
     propNames: [
       'START','Madrid','Gemeinschaftskasse','Barcelona','Steuer 200€','Gare de Lyon',
       'Rom','Chance','Venedig','Mailand','GEFÄNGNIS','Berlin','Elektrizitätswerk','Hamburg',
@@ -1238,7 +1243,7 @@ function loadSaveData(data) {
   try { if (typeof renderOwnershipDots === 'function') renderOwnershipDots(); } catch (e) {}
   try { if (typeof updateOwnershipDots === 'function') updateOwnershipDots(); } catch (e) {}
   try { if (typeof updateTokens === 'function') updateTokens(); } catch (e) {}
-  try { if (typeof logMsg === 'function') logMsg('Game restored from ' + SAVE_FILE_NAME + '.'); } catch (e) {}
+  try { if (typeof logMsg === 'function') logMsg(tf('logRestored', SAVE_FILE_NAME)); } catch (e) {}
   try { if (typeof applyLang === 'function') applyLang(); } catch (e) {}
   return true;
 }
